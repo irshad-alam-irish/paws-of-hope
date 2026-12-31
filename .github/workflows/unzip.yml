@@ -18,8 +18,8 @@ jobs:
             inner=$(find . -maxdepth 2 -name package.json -not -path './.github/*' | head -n 1)
             if [ -n "$inner" ]; then dir=$(dirname "$inner"); cp -a "$dir"/. .; rm -rf "$dir"; fi
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "irshad"
+          git config user.email "irshad.github.com"
           git add -A
           git commit -m "Unzip project contents" || echo "No changes"
           git push
