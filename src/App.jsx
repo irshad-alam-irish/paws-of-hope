@@ -1,0 +1,13 @@
+
+import {useState} from 'react'
+export default function App(){const [form,setForm]=useState({});const [done,setDone]=useState('')
+const submit=(e,type)=>{e.preventDefault();setDone(type+' submitted! We will connect with NGO help near Sector 135, Noida.')}
+return <div className="bg-white text-black min-h-screen">
+<header className="flex justify-between p-5 border-b"><b className="text-xl">🐾 Paws of Hope</b><a href="#report" className="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-semibold">Report animal</a></header>
+<section className="max-w-6xl mx-auto px-5 py-16"><p className="text-red-600 font-semibold text-sm">NOW LIVE · SECTOR 135, NOIDA · EXPANDING SOON</p><h1 className="text-4xl md:text-6xl font-extrabold mt-3">Rescuing paws, restoring hope.</h1><p className="mt-4 text-gray-600 max-w-2xl">Found a street dog or cat in trouble? Report with photo & location. We connect NGO help — blankets, food, first aid, rescue.</p></section>
+<section className="max-w-6xl mx-auto px-5 grid md:grid-cols-3 gap-4 pb-14">{[["01 Report","Photo + location + description"],["02 NGO Help","Blankets, food, first aid"],["03 Safe & Warm","Rescue, care, adoption"]].map(x=><div key={x[0]} className="border-2 border-red-100 rounded-2xl p-6"><h3 className="font-bold">{x[0]}</h3><p className="text-gray-500 text-sm mt-1">{x[1]}</p></div>)}</section>
+<section id="report" className="max-w-6xl mx-auto px-5 pb-14 grid md:grid-cols-2 gap-6">
+<form onSubmit={e=>submit(e,'Report')} className="border rounded-3xl p-6"><h2 className="text-2xl font-bold">Report an animal</h2><input required placeholder="Location / landmark" className="border rounded-xl w-full p-3 mt-4"/><textarea required placeholder="Description - shivering, injured, hungry..." className="border rounded-xl w-full p-3 mt-3"/><input type="file" accept="image/*" className="mt-3 text-sm"/><button className="bg-red-500 text-white w-full py-3 rounded-xl mt-4 font-semibold">Send report</button></form>
+<div className="space-y-4">{[["Donate","Money, blankets, clothes, food, medicines"],["Adopt","Give a rescued cutie a home"],["Volunteer","Join rescue & feeding drives"]].map(x=><form key={x[0]} onSubmit={e=>submit(e,x[0])} className="border rounded-3xl p-6"><h3 className="font-bold text-lg">{x[0]}</h3><p className="text-sm text-gray-500">{x[1]}</p><input required placeholder="Your name / phone" className="border rounded-xl w-full p-3 mt-3"/><button className="bg-black text-white px-5 py-2 rounded-full mt-3 text-sm">{x[0]}</button></form>)}</div></section>
+{done&&<p className="max-w-6xl mx-auto px-5 pb-10 text-green-700 font-semibold">{done}</p>}
+<footer className="border-t p-5 text-sm text-gray-500">Paws of Hope · Sector 135, Noida · Be the voice for the voiceless</footer></div>}
